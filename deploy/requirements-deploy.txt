@@ -1,0 +1,30 @@
+# WebFace 部署依赖（Windows / Linux，Python 3.9 - 3.11）
+# 说明：项目根目录原有的 requirements.txt 中 langgraph / langchain-core 版本互相冲突，
+#       且缺少 openpyxl、langchain-openai，请勿在部署时使用它。
+#       本文件为已在 Python 3.9 + Windows 实测通过的组合。
+
+# Web 框架
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+drf-spectacular==0.26.5
+
+# ASGI / WebSocket
+channels==4.0.0
+daphne==4.0.0
+
+# 图像处理
+Pillow==10.1.0
+opencv-python==4.8.1.78
+numpy>=1.21.2,<2.0
+
+# AI 对话（LangGraph）
+langgraph==0.0.69
+langchain-core>=0.2,<0.3
+langchain-openai==0.1.25
+
+# 工具
+requests==2.31.0
+python-decouple==3.8
+psutil==5.9.6
+openpyxl>=3.1,<4

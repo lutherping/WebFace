@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-win/
+venv/
+
+# Django
+*.log
+logs/
+staticfiles/
+db.sqlite3
+media/
+
+# Secrets
+.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build output (built artifacts are shipped in deploy zips, not in git)
+# static/dist/
+
+# 前端构建产物（由 deploy/build-frontend.bat 生成）
+static/dist/

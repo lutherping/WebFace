@@ -1,0 +1,8 @@
+# 可选：真实人脸识别依赖
+# 不装也能启动系统、看视频流、管理人员/摄像头，但智能点名的“识别”结果为空。
+# 体积较大（TensorFlow 约 500MB+），按需安装。
+#
+# 安装：.venv\Scripts\python.exe -m pip install -r deploy\requirements-ai.txt
+
+deepface==0.0.79
+tensorflow==2.15.1; python_version < "3.12"

@@ -1,0 +1,356 @@
+// 监狱智能点名系统专业主题样式
+// =====================================
+
+// 导入变量
+@use "variables" as *;
+
+// 全局主题设置
+// =============
+
+:root {
+  // 监狱系统专用CSS变量
+  --prison-primary: #{$prison-primary};
+  --prison-secondary: #{$prison-secondary};
+  --prison-accent: #{$prison-accent};
+  --prison-success: #{$prison-success};
+  --prison-warning: #{$prison-warning};
+  --prison-danger: #{$prison-danger};
+  
+  // 摄像头状态颜色
+  --camera-online: #{$camera-online};
+  --camera-offline: #{$camera-offline};
+  --camera-warning: #{$camera-warning};
+  --camera-maintenance: #{$camera-maintenance};
+  
+  // 安全等级颜色
+  --security-level-1: #{$security-level-1};
+  --security-level-2: #{$security-level-2};
+  --security-level-3: #{$security-level-3};
+  --security-level-4: #{$security-level-4};
+  
+  // 监狱区域颜色
+  --area-general: #{$area-general};
+  --area-restricted: #{$area-restricted};
+  --area-high-security: #{$area-high-security};
+  --area-isolation: #{$area-isolation};
+}
+
+// 基础样式重置
+// =============
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-family-base;
+  background: $bg-color;
+  color: $text-primary;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 专业按钮样式
+// =============
+
+.prison-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: $border-radius-base;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  // 主要按钮
+  &--primary {
+    background: $gradient-primary;
+    color: white;
+    border-color: $primary;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-monitor;
+    }
+  }
+  
+  // 成功按钮
+  &--success {
+    background: $gradient-success;
+    color: white;
+    border-color: $success;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-success;
+    }
+  }
+  
+  // 警告按钮
+  &--warning {
+    background: linear-gradient(135deg, $warning 0%, $warning-dark 100%);
+    color: white;
+    border-color: $warning;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+    }
+  }
+  
+  // 危险按钮
+  &--danger {
+    background: $gradient-alert;
+    color: white;
+    border-color: $danger;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-alert;
+    }
+  }
+  
+  // 轮廓按钮
+  &--outline {
+    background: transparent;
+    color: $primary;
+    border-color: $primary;
+    
+    &:hover:not(:disabled) {
+      background: $primary;
+      color: white;
+    }
+  }
+  
+  // 幽灵按钮
+  &--ghost {
+    background: rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+    border-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+// 专业卡片样式
+// =============
+
+.prison-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: $shadow-monitor;
+  }
+  
+  &--primary {
+    border-color: $primary;
+    background: rgba(30, 58, 138, 0.1);
+  }
+  
+  &--success {
+    border-color: $success;
+    background: rgba(16, 185, 129, 0.1);
+  }
+  
+  &--warning {
+    border-color: $warning;
+    background: rgba(245, 158, 11, 0.1);
+  }
+  
+  &--danger {
+    border-color: $danger;
+    background: rgba(239, 68, 68, 0.1);
+  }
+}
+
+// 状态指示器
+// ===========
+
+.prison-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: $font-size-small;
+  font-weight: $font-weight-medium;
+  
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  
+  &--online {
+    background: rgba(16, 185, 129, 0.2);
+    color: $camera-online;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    
+    .prison-status__dot {
+      background: $camera-online;
+    }
+  }
+  
+  &--offline {
+    background: rgba(239, 68, 68, 0.2);
+    color: $camera-offline;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    
+    .prison-status__dot {
+      background: $camera-offline;
+    }
+  }
+  
+  &--warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: $camera-warning;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    
+    .prison-status__dot {
+      background: $camera-warning;
+    }
+  }
+  
+  &--maintenance {
+    background: rgba(107, 114, 128, 0.2);
+    color: $camera-maintenance;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+    
+    .prison-status__dot {
+      background: $camera-maintenance;
+    }
+  }
+}
+
+// 专业表格样式
+// =============
+
+.prison-table {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  th {
+    background: rgba(0, 0, 0, 0.3);
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    font-size: $font-size-small;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  td {
+    color: $text-regular;
+  }
+  
+  tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+// 动画效果
+// =========
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 工具类
+// =======
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.text-gradient {
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.backdrop-blur {
+  backdrop-filter: blur(20px);
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

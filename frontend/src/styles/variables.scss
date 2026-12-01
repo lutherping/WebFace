@@ -1,0 +1,151 @@
+// 监狱系统专业主题颜色
+$primary: #1e3a8a;           // 深蓝色 - 专业权威
+$primary-light: #3b82f6;     // 亮蓝色
+$primary-dark: #1e40af;      // 更深蓝色
+
+// 监狱系统专用配色
+$prison-primary: #0f172a;    // 深色主色调
+$prison-secondary: #1e293b;  // 次要深色
+$prison-accent: #f59e0b;     // 警示橙色
+$prison-success: #10b981;    // 成功绿色
+$prison-warning: #f59e0b;    // 警告橙色
+$prison-danger: #ef4444;     // 危险红色
+
+// 状态颜色 - 监狱系统专用
+$success: #10b981;           // 专业绿色
+$success-light: #34d399;
+$success-dark: #059669;
+
+$warning: #f59e0b;           // 专业橙色
+$warning-light: #fbbf24;
+$warning-dark: #d97706;
+
+$danger: #ef4444;            // 专业红色
+$danger-light: #f87171;
+$danger-dark: #dc2626;
+
+$error: #ef4444;
+$error-light: #f87171;
+$error-dark: #dc2626;
+
+$info: #6b7280;              // 专业灰色
+$info-light: #9ca3af;
+$info-dark: #4b5563;
+
+// 文本颜色 - 深色主题适配
+$text-primary: #f8fafc;      // 主要文本 - 浅色
+$text-regular: #e2e8f0;      // 常规文本
+$text-secondary: #94a3b8;    // 次要文本
+$text-placeholder: #64748b;  // 占位符文本
+
+// 深色主题文本颜色
+$text-dark-primary: #0f172a;
+$text-dark-regular: #1e293b;
+$text-dark-secondary: #475569;
+
+// 边框颜色 - 深色主题
+$border-base: #334155;
+$border-light: #475569;
+$border-lighter: #64748b;
+$border-extra-light: #94a3b8;
+
+// 背景颜色 - 深色专业主题
+$bg-color: #0f172a;          // 主背景
+$bg-color-page: #1e293b;     // 页面背景
+$bg-color-light: #334155;    // 浅色背景
+
+// 阴影
+$box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04);
+$box-shadow-dark: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.12);
+$box-shadow-light: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+// 间距
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+
+// 圆角
+$border-radius-base: 4px;
+$border-radius-small: 2px;
+$border-radius-round: 20px;
+$border-radius-circle: 50%;
+
+// 字体大小 - 监狱系统专用
+$font-size-extra-small: 11px;
+$font-size-small: 12px;
+$font-size-base: 14px;
+$font-size-medium: 16px;
+$font-size-large: 18px;
+$font-size-extra-large: 20px;
+$font-size-title: 24px;        // 标题字体
+$font-size-display: 32px;      // 显示字体
+
+// 字体粗细 - 专业系统
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;    // 半粗体
+$font-weight-bold: 700;
+$font-weight-black: 900;       // 超粗体
+
+// 字体家族 - 专业系统字体
+$font-family-base: 'Inter', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+$font-family-display: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+
+// Z-index层级
+$z-index-normal: 1;
+$z-index-top: 1000;
+$z-index-popper: 2000;
+
+// 动画时间
+$animation-duration-slow: 300ms;
+$animation-duration-base: 200ms;
+$animation-duration-fast: 100ms;
+
+// 断点
+$sm: 768px;
+$md: 992px;
+$lg: 1200px;
+$xl: 1920px;
+
+// 监狱系统专用变量
+// ==================
+
+// 监控网格布局
+$monitor-grid-gap: 16px;
+$monitor-cell-border-radius: 8px;
+$monitor-header-height: 80px;
+$monitor-sidebar-width: 400px;
+
+// 摄像头状态颜色
+$camera-online: #10b981;      // 在线 - 绿色
+$camera-offline: #ef4444;     // 离线 - 红色
+$camera-warning: #f59e0b;     // 警告 - 橙色
+$camera-maintenance: #6b7280; // 维护 - 灰色
+
+// 安全等级颜色
+$security-level-1: #10b981;   // 低风险 - 绿色
+$security-level-2: #f59e0b;   // 中风险 - 橙色
+$security-level-3: #ef4444;   // 高风险 - 红色
+$security-level-4: #7c2d12;   // 极高风险 - 深红色
+
+// 监狱区域颜色
+$area-general: #3b82f6;       // 普通区域 - 蓝色
+$area-restricted: #f59e0b;    // 限制区域 - 橙色
+$area-high-security: #ef4444; // 高安全区域 - 红色
+$area-isolation: #7c2d12;     // 隔离区域 - 深红色
+
+// 专业阴影效果
+$shadow-monitor: 0 8px 32px rgba(0, 0, 0, 0.3);
+$shadow-camera: 0 4px 16px rgba(0, 0, 0, 0.2);
+$shadow-alert: 0 8px 32px rgba(239, 68, 68, 0.3);
+$shadow-success: 0 8px 32px rgba(16, 185, 129, 0.3);
+
+// 专业渐变
+$gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+$gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+$gradient-alert: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+$gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);

@@ -1,0 +1,280 @@
+// 监狱系统摄像头性能优化CSS
+// 专为监狱智能监控系统设计的高性能渲染优化
+
+// 摄像头图片容器优化 - 监狱系统专用
+.camera-preview,
+.preview-image,
+.camera-image,
+.camera-video {
+  // 启用GPU硬件加速
+  transform: translateZ(0);
+  will-change: transform, opacity;
+
+  // 监狱系统专用图片渲染优化
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated; // 确保清晰度
+
+  // 减少重绘和回流
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+
+  // 监狱系统专用平滑过渡
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // 内存优化
+  contain: layout style paint;
+
+  // 抗锯齿优化
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 监控大屏网格优化
+.monitor-grid {
+  // 启用硬件加速
+  transform: translateZ(0);
+  will-change: auto;
+  
+  // 优化布局性能
+  contain: layout style paint;
+  
+  .camera-cell {
+    // 减少重绘区域
+    contain: layout style paint;
+    transform: translateZ(0);
+    
+    .camera-content {
+      // 避免不必要的重绘
+      will-change: auto;
+      contain: layout style;
+    }
+    
+    .video-container {
+      // 优化视频容器
+      transform: translateZ(0);
+      contain: layout style paint;
+      
+      // 避免溢出导致的重绘
+      overflow: hidden;
+      
+      img, video {
+        // 图片/视频优化
+        image-rendering: optimizeSpeed;
+        transform: translateZ(0);
+        
+        // 避免图片加载时的布局抖动
+        object-fit: contain;
+        object-position: center;
+      }
+    }
+  }
+}
+
+// 监狱智能点名系统预览优化
+.preview-container {
+  // 启用GPU硬件加速
+  transform: translateZ(0);
+  contain: layout style paint;
+  will-change: transform;
+
+  // 监狱系统专用容器优化
+  isolation: isolate;
+
+  .preview-image {
+    // 监狱系统专用图片显示优化
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    transform: translateZ(0);
+
+    // 确保监控画面不变形
+    object-fit: cover;  // 改为cover以填满容器
+    object-position: center;
+
+    // 减少重绘和提升性能
+    backface-visibility: hidden;
+    will-change: transform;
+
+    // 监狱系统专用滤镜增强
+    filter: contrast(1.1) brightness(1.05);
+
+    // 边缘锐化
+    -webkit-filter: contrast(1.1) brightness(1.05) saturate(1.1);
+  }
+
+  .preview-loading {
+    // 加载状态优化
+    transform: translateZ(0);
+    contain: layout style;
+    will-change: opacity;
+
+    // 监狱系统专用加载动画
+    animation: prisonLoading 1.5s ease-in-out infinite;
+  }
+}
+
+// 监狱系统专用加载动画
+@keyframes prisonLoading {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+// 性能优化的通用类
+.performance-optimized {
+  // GPU加速
+  transform: translateZ(0);
+  will-change: auto;
+  
+  // 减少重绘
+  contain: layout style paint;
+  backface-visibility: hidden;
+  
+  // 优化渲染
+  image-rendering: optimizeSpeed;
+}
+
+// 低端设备优化
+@media (max-width: 768px) {
+  .camera-preview,
+  .preview-image,
+  .camera-image {
+    // 移动设备上进一步优化
+    image-rendering: optimizeSpeed;
+    transform: translateZ(0) scale(1);
+  }
+  
+  .monitor-grid {
+    // 减少移动端的计算量
+    contain: layout;
+    
+    .camera-cell {
+      contain: layout;
+    }
+  }
+}
+
+// 减少动画和过渡对性能的影响
+.reduce-motion {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// 监狱系统专用性能模式
+.prison-performance-mode {
+  // 高性能模式 - 监狱系统标准
+  &.high-performance {
+    .camera-preview,
+    .preview-image,
+    .camera-image {
+      // 启用所有GPU优化
+      transform: translateZ(0) scale3d(1, 1, 1);
+      will-change: transform, opacity;
+      filter: contrast(1.15) brightness(1.1) saturate(1.05);
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .monitor-grid {
+      .camera-cell {
+        // 启用高级视觉效果
+        box-shadow: 0 8px 32px rgba(245, 158, 11, 0.2);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(245, 158, 11, 0.3);
+      }
+    }
+  }
+
+  // 平衡模式 - 监狱系统推荐
+  &.balanced {
+    .camera-preview,
+    .preview-image,
+    .camera-image {
+      transform: translateZ(0);
+      filter: contrast(1.1) brightness(1.05);
+      image-rendering: crisp-edges;
+    }
+  }
+
+  // 低性能模式 - 兼容性优先
+  &.low-performance {
+    .camera-preview,
+    .preview-image,
+    .camera-image {
+      // 禁用所有视觉效果
+      filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      transform: none !important;
+
+      // 最快的图片渲染
+      image-rendering: pixelated;
+    }
+
+    .monitor-grid {
+      .camera-cell {
+        // 移除所有装饰效果
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: var(--prison-secondary) !important;
+        backdrop-filter: none !important;
+      }
+    }
+  }
+}
+
+// 监狱系统专用摄像头状态指示器优化
+.prison-camera-status {
+  // GPU加速状态指示器
+  transform: translateZ(0);
+  will-change: opacity, transform;
+
+  &.online {
+    animation: prisonOnlinePulse 2s ease-in-out infinite;
+  }
+
+  &.offline {
+    animation: prisonOfflineBlink 1s ease-in-out infinite;
+  }
+
+  &.warning {
+    animation: prisonWarningFlash 0.8s ease-in-out infinite;
+  }
+}
+
+// 监狱系统专用动画
+@keyframes prisonOnlinePulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--camera-online);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 16px var(--camera-online);
+  }
+}
+
+@keyframes prisonOfflineBlink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes prisonWarningFlash {
+  0%, 100% {
+    background-color: var(--camera-warning);
+    opacity: 0.8;
+  }
+  50% {
+    background-color: var(--prison-danger);
+    opacity: 1;
+  }
+}

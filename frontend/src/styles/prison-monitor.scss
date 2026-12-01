@@ -1,0 +1,400 @@
+// 监狱智能监控系统专用样式
+// =====================================
+
+@use "variables" as *;
+
+// 监狱监控系统专用变量
+// ===================
+
+:root {
+  // 监狱系统专用监控颜色
+  --prison-monitor-bg: linear-gradient(135deg, #{$prison-primary} 0%, #{$prison-secondary} 100%);
+  --prison-monitor-header: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
+  --prison-monitor-accent: #{$prison-accent};
+  --prison-monitor-success: #{$prison-success};
+  --prison-monitor-warning: #{$prison-warning};
+  --prison-monitor-danger: #{$prison-danger};
+  
+  // 摄像头网格专用
+  --prison-grid-gap: #{$monitor-grid-gap};
+  --prison-cell-radius: #{$monitor-cell-border-radius};
+  --prison-header-height: #{$monitor-header-height};
+  --prison-sidebar-width: #{$monitor-sidebar-width};
+}
+
+// 监狱监控主容器
+// ===============
+
+.prison-monitor-container {
+  height: 100vh;
+  background: var(--prison-monitor-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-family-base);
+  overflow: hidden;
+  position: relative;
+  
+  // 添加监狱系统专用背景纹理
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(245, 158, 11, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  // 确保内容在背景之上
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// 监狱监控头部
+// =============
+
+.prison-monitor-header {
+  height: var(--prison-header-height);
+  background: var(--prison-monitor-header);
+  backdrop-filter: blur(20px);
+  border-bottom: 3px solid var(--prison-monitor-accent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  position: relative;
+  
+  // 顶部装饰线
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      var(--prison-monitor-accent) 50%, 
+      transparent 100%);
+  }
+  
+  // 系统标识
+  .prison-system-badge {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+    .prison-logo {
+      font-size: 42px;
+      color: var(--prison-monitor-accent);
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
+      animation: prisonLogoGlow 3s ease-in-out infinite alternate;
+    }
+    
+    .prison-system-info {
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: var(--font-weight-bold);
+        color: var(--text-primary);
+        letter-spacing: 1.5px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        font-family: var(--font-family-display);
+      }
+      
+      .prison-subtitle {
+        font-size: 12px;
+        color: var(--prison-monitor-accent);
+        font-weight: var(--font-weight-medium);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0.9;
+        margin-top: 2px;
+      }
+    }
+  }
+  
+  // 状态指示器组
+  .prison-status-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    
+    .prison-status-indicators {
+      display: flex;
+      gap: 24px;
+    }
+    
+    .prison-time-display {
+      text-align: right;
+      padding: 16px 24px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 16px;
+      border: 2px solid rgba(245, 158, 11, 0.3);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+      
+      .prison-time-label {
+        font-size: 11px;
+        color: var(--prison-monitor-accent);
+        margin-bottom: 6px;
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      
+      .prison-time-value {
+        font-size: 18px;
+        font-weight: var(--font-weight-bold);
+        color: var(--text-primary);
+        font-family: var(--font-family-mono);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+      
+      .prison-system-status {
+        font-size: 10px;
+        color: var(--prison-monitor-success);
+        margin-top: 4px;
+        font-weight: var(--font-weight-medium);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+    }
+  }
+  
+  // 控制面板
+  .prison-control-panel {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    
+    .prison-layout-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      
+      .prison-control-label {
+        font-size: 11px;
+        color: var(--prison-monitor-accent);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      
+      .prison-layout-select {
+        width: 140px;
+        
+        :deep(.el-input__wrapper) {
+          background: rgba(255, 255, 255, 0.1);
+          border: 2px solid rgba(245, 158, 11, 0.3);
+          border-radius: 8px;
+          backdrop-filter: blur(10px);
+          
+          .el-input__inner {
+            color: var(--text-primary);
+            font-weight: var(--font-weight-semibold);
+            font-size: 14px;
+          }
+          
+          &:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+          }
+          
+          &.is-focus {
+            border-color: var(--prison-monitor-accent);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+          }
+        }
+      }
+    }
+    
+    .prison-control-buttons {
+      display: flex;
+      gap: 16px;
+    }
+  }
+}
+
+// 监狱监控网格
+// =============
+
+.prison-monitor-grid {
+  flex: 1;
+  display: grid;
+  gap: var(--prison-grid-gap);
+  padding: 24px;
+  background: transparent;
+  
+  // 网格布局
+  &.prison-layout-1x1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  
+  &.prison-layout-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  
+  &.prison-layout-3x3 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  
+  &.prison-layout-4x4 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
+
+// 监狱摄像头单元
+// ===============
+
+.prison-camera-cell {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--prison-cell-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  backdrop-filter: blur(15px);
+  
+  // 悬停效果
+  &:hover {
+    border-color: var(--prison-monitor-accent);
+    box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
+    transform: translateY(-3px);
+  }
+  
+  // 选中状态
+  &.prison-selected {
+    border-color: var(--prison-monitor-success);
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+  }
+  
+  // 离线状态
+  &.prison-offline {
+    border-color: var(--prison-monitor-danger);
+    background: rgba(239, 68, 68, 0.05);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(239, 68, 68, 0.1) 10px,
+        rgba(239, 68, 68, 0.1) 20px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+  }
+  
+  // 空单元
+  &.prison-empty {
+    border-style: dashed;
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.02);
+    
+    .prison-empty-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      
+      .prison-empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.6;
+      }
+      
+      .prison-empty-text {
+        font-size: 14px;
+        font-weight: var(--font-weight-medium);
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// 动画效果
+// =========
+
+@keyframes prisonLogoGlow {
+  0% { 
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6)); 
+  }
+  100% { 
+    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.9)); 
+  }
+}
+
+// 响应式设计
+// ===========
+
+@media (max-width: 1600px) {
+  .prison-monitor-header {
+    padding: 0 32px;
+    
+    .prison-system-badge .prison-logo {
+      font-size: 36px;
+    }
+    
+    .prison-system-info h1 {
+      font-size: 24px;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .prison-monitor-header {
+    padding: 0 24px;
+    height: 80px;
+    
+    .prison-status-group {
+      gap: 24px;
+    }
+    
+    .prison-control-panel {
+      gap: 24px;
+    }
+  }
+  
+  .prison-monitor-grid {
+    padding: 20px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .prison-monitor-header {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .prison-monitor-grid {
+    &.prison-layout-3x3,
+    &.prison-layout-4x4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

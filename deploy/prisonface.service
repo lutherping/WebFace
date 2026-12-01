@@ -1,0 +1,29 @@
+# WebFace Django ASGI 服务（Daphne）
+# ---------------------------------------------------------------------------
+# 安装：
+#   sudo cp deploy/prisonface.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now prisonface
+#   sudo systemctl status prisonface
+#
+# 需先按 DEPLOY.md 在 /opt/WebFace 下创建 .venv 并安装依赖。
+# ---------------------------------------------------------------------------
+
+[Unit]
+Description=WebFace prison face attendance (Daphne ASGI)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/WebFace
+Environment="DJANGO_SETTINGS_MODULE=prisonFaceSystem.settings"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/WebFace/.venv/bin/daphne -b 127.0.0.1 -p 8001 prisonFaceSystem.asgi:application
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
